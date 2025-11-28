@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, ma            <div class="
+        logo">
+    <img src="/HumoPay-Final-002.png" alt="HumoPay Logo" class="logo-image humo-logo">
+    <img src="/Uzcard_Logo_-3.png" alt="UzCard Logo" class="logo-image uzcard-logo">mum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>UzCard Payment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #141414;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #302d2d;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .logo {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .header .logo img {
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+            transition: all 0.3s ease;
+            border: 2px solid #ffffff;
+            background: #ffffff;
+            padding: 6px;
+            object-fit: contain;
+        }
+
+        .header .logo .humo-logo {
+            width: 90px;
+        }
+
+        .header .logo .uzcard-logo {
+            width: 80px;
+        }
+
+        .header .logo img:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+            border-color: #007BFF;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input::placeholder {
+            color: #777;
+        }
+
+        input:focus {
+            border-color: #004B93;
+            outline: none;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .card-row .form-group:first-child {
+            flex: 2;
+        }
+
+        .card-row .form-group:last-child {
+            flex: 1;
+        }
+
+        button {
+            background-color: #004B93;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #003670;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .global-error {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(255, 107, 107, 0.1);
+            border-radius: 6px;
+            display: none;
+        }
+
+        .card-icon {
+            position: absolute;
+            right: 10px;
+            top: 12px;
+            color: #999;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="/image.png" alt="Humo Payment Logo" class="logo-image">
+            </div>
+            <h1>Yulduzlar bashorati</h1>
+        </div>
+
+        <div class="global-error" id="globalError"></div>
+
+        <form id="cardForm">
+            <div class="form-group">
+                <label for="cardNumber">Karta Raqam</label>
+                <div class="relative">
+                    <input type="text" id="cardNumber" name="cardNumber" autocomplete="cc-number"
+                        placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" pattern="[0-9 ]*">
+                </div>
+                <div class="error" id="cardNumberError">Iltimos to'g'ri karta raqam kiriting</div>
+            </div>
+
+            <div class="card-row">
+                <div class="form-group">
+                    <label for="expireDate">Amal qilish muddati</label>
+                    <input type="text" id="expireDate" name="expireDate" autocomplete="cc-exp" placeholder="MM/YY"
+                        maxlength="5" inputmode="numeric" pattern="[0-9/]*">
+                    <div class="error" id="expireDateError">Iltimos amal qilish muddatini to'g'ri kiriting</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" id="submitBtn">Yuborish</button>
+            </div>
+        </form>
+
+        <div class="footer">
+
+        </div>
+    </div>
+
+    <script>
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const userId = urlParams.get('userId');
+            const planId = urlParams.get('planId');
+            const selectedService = urlParams.get('selectedService');
+
+
+            // Card number formatting
+            const cardInput = document.getElementById('cardNumber');
+            cardInput.addEventListener('input', function (e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0) {
+                    value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+                }
+                e.target.value = value;
+            });
+
+            // Expiry date formatting
+            const expiryInput = document.getElementById('expireDate');
+            expiryInput.addEventListener('input', function (e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            // Function to display global error messages
+            function showGlobalError(message) {
+                const globalErrorEl = document.getElementById('globalError');
+                globalErrorEl.textContent = message;
+                globalErrorEl.style.display = 'block';
+
+                // Automatically hide after 5 seconds
+                setTimeout(() => {
+                    globalErrorEl.style.display = 'none';
+                }, 5000);
+            }
+
+            // Function to hide global error messages
+            function hideGlobalError() {
+                document.getElementById('globalError').style.display = 'none';
+            }
+
+            // Form submission
+            const form = document.getElementById('cardForm');
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                // Reset errors
+                document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+                hideGlobalError();
+
+                // Get values
+                const cardNumber = cardInput.value.replace(/\s/g, '');
+                let expireDate = expiryInput.value.replace('/', '');
+
+                if (expireDate.length === 4) {
+                    expireDate = expireDate.substring(2, 4) + expireDate.substring(0, 2);
+                }
+
+                let isValid = true;
+
+                // Basic validation
+                if (!/^\d{16}$/.test(cardNumber)) {
+                    document.getElementById('cardNumberError').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (!/^\d{4}$/.test(expireDate)) {
+                    document.getElementById('expireDateError').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Show loading state
+                    const submitBtn = document.getElementById('submitBtn');
+                    const originalBtnText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Processing...';
+
+                    try {
+                        // Call API to create card token
+                        const requestData = {
+                            cardNumber: cardNumber,
+                            expireDate: expireDate,
+                            userId: userId,
+                            planId: planId
+                        };
+
+                        const response = await fetch('/api/uzcard-onetime-api/payment', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(requestData)
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            const session = data.session;
+                            const otpSentPhone = data.otpSentPhone;
+
+                            // Redirect to SMS verification page
+                            window.location.href = `/api/uzcard-onetime-api/confirm-onetime-payment?session=${session}&phone=${otpSentPhone}&userId=${userId}&planId=${planId}&selectedService=${selectedService}`;
+                        } else {
+                            // Handle specific error codes
+                            switch (data.errorCode) {
+                                case '-101':
+                                    document.getElementById('cardNumberError').textContent = data.message;
+                                    document.getElementById('cardNumberError').style.display = 'block';
+                                    break;
+                                case '-103':
+                                    document.getElementById('expireDateError').textContent = data.message;
+                                    document.getElementById('expireDateError').style.display = 'block';
+                                    break;
+                                case '-104':
+                                case '-108':
+                                case '-110':
+                                case '-120':
+                                case '-130':
+                                    showGlobalError(data.message);
+                                    break;
+                                default:
+                                    showGlobalError(data.message || 'Kutilmagan xatolik yuz berdi. Iltimos qaytadan urinib ko\'ring.');
+                            }
+
+                            // Reset button state
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = originalBtnText;
+                        }
+                    } catch (error) {
+                        // Show error message to user
+                        showGlobalError('Serverda xatolik yuz berdi. Iltimos qaytadan urinib ko\'ring.');
+
+                        // Reset button state
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalBtnText;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
